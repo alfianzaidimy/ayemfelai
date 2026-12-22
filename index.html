@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyemFelaiWidaudWing — Agent ChatGPT Bahasa Melayu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #1a2642;
+      --border: #233252;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 35%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(35, 50, 82, 0.6);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #f8fafc, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-btn {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 76px 0 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      max-width: 650px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 36px;
+      font-size: 0.98rem;
+    }
+
+    /* 4-Phase Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Pricing / Checkout Box */
+    .cta-box {
+      background: linear-gradient(145deg, #131c31, #0f172a);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      max-width: 680px;
+      margin: 20px auto 64px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0 6px;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .checklist {
+      list-style: none;
+      text-align: left;
+      max-width: 420px;
+      margin: 22px auto 28px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(35, 50, 82, 0.6);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">AyemFelaiWidaudWing</div>
+      <a href="#dapatkan" class="nav-btn">Dapatkan Akses</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">Agent ChatGPT • Bahasa Melayu</span>
+      <h1>Bina Koleksi Seni Digital Lebih Tersusun dengan <span>AyemFelaiWidaudWing</span></h1>
+      <p class="lead">
+        Pembantu kreatif AI berfasa dalam Bahasa Melayu untuk membantu merancang niche clipart, stiker atau wall art, menjana rekaan secara berperingkat, menyusun fail, dan menyiapkan salinan jualan.
+      </p>
+      <div class="hero-actions">
+        <a href="#dapatkan" class="btn-primary">Beli &amp; Muat Turun Sekarang</a>
+        <a href="#fasa" class="btn-secondary">Lihat 4 Fasa Kerja</a>
+      </div>
+    </section>
+
+    <!-- 4 Fasa Kerja -->
+    <section id="fasa" class="section">
+      <h2 class="section-title">Bagaimana AyemFelaiWidaudWing Berfungsi?</h2>
+      <p class="section-sub">Setiap projek dibimbing langkah demi langkah supaya gaya, warna, dan kualiti hasil kekal konsisten dari mula sampai siap dijual.</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="step-num">FASA 1</span>
+          <h3>Kajian &amp; Perancangan</h3>
+          <p>Tentukan jenis produk digital, tema/niche, gaya seni, palet warna, dan senarai 6–10 rekaan sebelum mula menjana gambar.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">FASA 2</span>
+          <h3>Penjanaan Rekaan</h3>
+          <p>Hasilkan rekaan satu persatu mengikut senarai yang dipersetujui agar keseluruhan set nampak seragam dan kemas.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">FASA 3</span>
+          <h3>Semakan &amp; Fail</h3>
+          <p>Semak keseragaman visual, cadangan nama fail yang tersusun, dan panduan mengzip koleksi sebelum dimuat naik ke kedai digital.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">FASA 4</span>
+          <h3>SEO &amp; Jualan</h3>
+          <p>Draf tajuk, deskripsi produk, kata kunci/tag, dan cadangan harga dalam Bahasa Melayu serta Bahasa Inggeris.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak Jualan / Checkout -->
+    <section id="dapatkan">
+      <div class="cta-box">
+        <span class="badge">Akses Sekali Bayar</span>
+        <h2>Dapatkan AyemFelaiWidaudWing</h2>
+        <div class="price">RM49 <span>/ sekali bayar</span></div>
+        <ul class="checklist">
+          <li>Fail arahan penuh Agent ChatGPT (Bahasa Melayu)</li>
+          <li>Aliran kerja 4 fasa sedia guna (copy &amp; paste)</li>
+          <li>Panduan ringkas cara guna pada akaun ChatGPT</li>
+          <li>Pembayaran mudah melalui FPX (toyyibPay)</li>
+        </ul>
+        <a href="https://toyyibpay.com/ayemfelai" class="btn-primary" target="_blank" rel="noopener">
+          Bayar RM49 via FPX
+        </a>
+        <p class="note">
+          Produk digital (fail arahan). Penggunaan tertakluk pada had ciri dan kuota akaun ChatGPT pembeli.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 AyemFelaiWidaudWing • ayemfelai.vercel.app
+    </div>
+  </footer>
+
+</body>
+</html>
