@@ -20,6 +20,7 @@
       --accent-soft: #fef3c7;
       --trust: #0f766e;
       --trust-soft: #ccfbf1;
+      --wa: #15803d;
     }
 
     * {
@@ -391,6 +392,47 @@
       margin-bottom: 18px;
     }
 
+    .wa-box {
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .wa-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .wa-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-wa {
+      display: inline-block;
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 9px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
     .note {
       font-size: 0.82rem;
       color: var(--muted);
@@ -398,6 +440,12 @@
       max-width: 520px;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    .note a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
     }
 
     /* Footer */
@@ -525,8 +573,23 @@
         <img src="qr-ayemfelai.png" alt="QR Pembayaran AyemFelaiWidaudWing" class="box-qr-img" />
         <p class="box-qr-caption">Imbas QR untuk buka toyyibpay.com/ayemfelai</p>
 
+        <div class="wa-box">
+          <p class="wa-title">Langkah Selepas Bayar (Pilihan A)</p>
+          <p class="wa-desc">
+            Selepas pembayaran selesai di toyyibPay, hantar resit/bukti bayaran ke WhatsApp <strong>011-1339 3489</strong> untuk penerimaan fail produk.
+          </p>
+          <a
+            href="https://wa.me/601113393489?text=Assalamualaikum%2C%20saya%20dah%20buat%20bayaran%20RM49%20untuk%20AyemFelaiWidaudWing.%20Saya%20akan%20lampirkan%20resit%20bayaran."
+            class="btn-wa"
+            target="_blank"
+            rel="noopener"
+          >
+            Hantar Resit ke WhatsApp (011-1339 3489)
+          </a>
+        </div>
+
         <p class="note">
-          Selepas pembayaran selesai di toyyibPay, simpan resit/bukti bayaran anda dan rujuk arahan penghantaran fail yang ditetapkan oleh penjual.
+          Pertanyaan atau sokongan lanjut: <a href="mailto:alfianzaidi@gmail.com">alfianzaidi@gmail.com</a> • WhatsApp: 011-1339 3489.
         </p>
       </div>
     </section>
