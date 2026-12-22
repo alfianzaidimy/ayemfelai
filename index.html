@@ -354,7 +354,7 @@
       list-style: none;
       text-align: left;
       max-width: 430px;
-      margin: 18px auto 26px;
+      margin: 18px auto 24px;
     }
 
     .checklist li {
@@ -371,6 +371,24 @@
       left: 0;
       color: var(--trust);
       font-weight: 800;
+    }
+
+    .box-qr-img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      display: block;
+      margin: 18px auto 6px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .box-qr-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 18px;
     }
 
     .note {
@@ -503,6 +521,9 @@
         <a href="https://toyyibpay.com/ayemfelai" class="btn-primary" target="_blank" rel="noopener">
           Bayar RM49 via FPX
         </a>
+
+        <img src="qr-ayemfelai.png" alt="QR Pembayaran AyemFelaiWidaudWing" class="box-qr-img" />
+        <p class="box-qr-caption">Imbas QR untuk buka toyyibpay.com/ayemfelai</p>
 
         <p class="note">
           Selepas pembayaran selesai di toyyibPay, simpan resit/bukti bayaran anda dan rujuk arahan penghantaran fail yang ditetapkan oleh penjual.
