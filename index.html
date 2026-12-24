@@ -1,10 +1,10 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AyemFelaiWidaudWing — Set Prompt 4 Fasa (Visual &amp; Pemasaran Bisnes)</title>
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,15 +12,13 @@ html_content = """<!DOCTYPE html>
     :root {
       --bg: #070b14;
       --bg-elevated: #0d1424;
-      --card: rgba(15, 23, 42, 0.82);
-      --card-solid: #111827;
+      --card: rgba(15, 23, 42, 0.85);
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(129, 140, 248, 0.36);
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --text-soft: #cbd5e1;
       --primary: #6366f1;
-      --primary-hover: #4f46e5;
       --accent: #22d3ee;
       --accent-2: #a855f7;
       --success: #34d399;
@@ -53,7 +51,7 @@ html_content = """<!DOCTYPE html>
         radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.11), transparent 42%);
     }
 
-    h1, h2, h3, .brand-font {
+    h1, h2, h3, h4, .brand-font {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: -0.02em;
     }
@@ -70,14 +68,13 @@ html_content = """<!DOCTYPE html>
       padding: 0 20px;
     }
 
-    /* Sticky Top Promo & Nav */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
+      background: rgba(7, 11, 20, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -86,28 +83,25 @@ html_content = """<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      height: 68px;
+      height: 70px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
       font-size: 1rem;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #070b14;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -166,7 +160,6 @@ html_content = """<!DOCTYPE html>
       font-size: 0.85rem;
     }
 
-    /* Hero */
     .hero {
       padding: 56px 0 44px;
     }
@@ -233,7 +226,6 @@ html_content = """<!DOCTYPE html>
       color: var(--text-soft);
     }
 
-    /* Offer Card */
     .offer-card {
       background: linear-gradient(165deg, rgba(20, 30, 56, 0.92), rgba(11, 16, 30, 0.95));
       border: 1px solid var(--border-strong);
@@ -309,7 +301,6 @@ html_content = """<!DOCTYPE html>
       flex-shrink: 0;
     }
 
-    /* Sections */
     section.block {
       padding: 52px 0;
       border-top: 1px solid rgba(148, 163, 184, 0.09);
@@ -339,7 +330,6 @@ html_content = """<!DOCTYPE html>
       font-size: 0.98rem;
     }
 
-    /* Two Module Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -402,7 +392,6 @@ html_content = """<!DOCTYPE html>
       font-weight: 700;
     }
 
-    /* 4 Phases Grid */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -434,7 +423,6 @@ html_content = """<!DOCTYPE html>
       color: var(--text-muted);
     }
 
-    /* Phone Guide & Interactive Tab */
     .guide-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -497,7 +485,41 @@ html_content = """<!DOCTYPE html>
       color: var(--text-muted);
     }
 
-    /* Payment & Contact CTA */
+    .qr-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .qr-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .qr-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+    }
+
     .cta-box {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.1));
       border: 1px solid var(--border-strong);
@@ -527,7 +549,6 @@ html_content = """<!DOCTYPE html>
       gap: 12px;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0 40px;
@@ -560,7 +581,7 @@ html_content = """<!DOCTYPE html>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-icon">A</span>
+        <img src="./tarbang-maninjau-logo.png" alt="Logo Tarbang Maninjau" class="brand-logo" />
         <span>AyemFelaiWidaudWing</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi Utama">
@@ -720,12 +741,22 @@ html_content = """<!DOCTYPE html>
 
     <section id="tempah" class="block">
       <div class="container">
+        <div class="qr-box">
+          <div class="section-kicker" style="margin-bottom: 4px;">Pembayaran Imbasan QR</div>
+          <h3>Imbas Kod QR Untuk Pembayaran (RM49)</h3>
+          <p>Imbas kod QR di bawah menggunakan aplikasi bank atau e-wallet anda, kemudian simpan resit untuk pengesahan.</p>
+          <div class="qr-frame">
+            <img src="./qr-ayemfelai.png" alt="QR Pembayaran AyemFelaiWidaudWing" />
+          </div>
+          <p style="margin-bottom: 0; font-size: 0.85rem; color: var(--text-muted);">Pastikan butiran penerima &amp; jumlah RM49 disemak sebelum membuat pembayaran.</p>
+        </div>
+
         <div class="cta-box">
           <div>
             <div class="section-kicker" style="margin-bottom: 4px;">Promosi Tempoh Terhad • RM49 (Asal RM299)</div>
             <h3>Sedia Untuk Mula Guna Hari Ini?</h3>
             <p>
-              Buat pembayaran promosi melalui <strong>toyyibpay.com/ayemfelai</strong>, kemudian hantarkan bukti/resit pembayaran ke WhatsApp <strong>011-1339 3489</strong> atau emel <strong>alfianzaidi@gmail.com</strong>.
+              Buat pembayaran promosi melalui <strong>toyyibpay.com/ayemfelai</strong> atau QR di atas, kemudian hantarkan bukti/resit pembayaran ke WhatsApp <strong>011-1339 3489</strong> atau emel <strong>alfianzaidi@gmail.com</strong>.
             </p>
           </div>
           <div class="cta-actions">
@@ -765,9 +796,3 @@ html_content = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved index.html successfully.")
