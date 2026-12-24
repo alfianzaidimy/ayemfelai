@@ -1,28 +1,34 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AyemFelaiWidaudWing — Set Arahan Agent 4 Platform (Bahasa Melayu)</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>AyemFelaiWidaudWing — Set Prompt 4 Fasa (Visual &amp; Pemasaran Bisnes)</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #b45309;
-      --accent-bright: #d97706;
-      --accent-soft: #fef3c7;
-      --trust: #0f766e;
-      --trust-soft: #ccfbf1;
-      --wa: #15803d;
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --card: rgba(15, 23, 42, 0.82);
+      --card-solid: #111827;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(129, 140, 248, 0.36);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #22d3ee;
+      --accent-2: #a855f7;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -36,601 +42,732 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.11), transparent 42%);
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .container {
-      max-width: 980px;
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header */
-    header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+    /* Sticky Top Promo & Nav */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .topbar-inner {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      text-decoration: none;
+      height: 68px;
     }
 
-    .brand-logo {
-      height: 42px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-meta {
+    .brand {
       display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
       font-size: 1rem;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav-btn {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 18px;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: var(--text);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #070b14;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
     }
 
-    .nav-btn:hover {
-      opacity: 0.9;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
       transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 34px -6px rgba(99, 102, 241, 0.72);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.85rem;
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 44px;
-      text-align: center;
+      padding: 56px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid #fcd34d;
-      color: var(--accent);
       font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.8vw, 3.05rem);
-      font-weight: 800;
-      line-height: 1.16;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      max-width: 780px;
-      margin: 0 auto 18px;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.13;
+      margin-bottom: 16px;
     }
 
-    .hero h1 span {
-      color: var(--accent);
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, #a5b4fc 52%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p.lead {
-      max-width: 660px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      max-width: 620px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    .btn-primary {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
-      color: #ffffff;
+    .platform-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    /* Offer Card */
+    .offer-card {
+      background: linear-gradient(165deg, rgba(20, 30, 56, 0.92), rgba(11, 16, 30, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--accent-2));
+    }
+
+    .offer-tag {
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      padding: 14px 26px;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(180, 83, 9, 0.28);
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.98rem;
-      text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 10px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: #94a3b8;
-      background: var(--surface-soft);
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 2px;
-    }
-
-    /* Sections */
-    .section {
-      padding: 52px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warning);
       margin-bottom: 8px;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 32px;
-      font-size: 0.96rem;
-    }
-
-    /* 4-Phase Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-
-    .step-num {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--trust);
-      background: var(--trust-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Clarity / Expectation Box */
-    .clarity-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--trust);
-      border-radius: 14px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .clarity-col h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .clarity-col p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Checkout Card */
-    .cta-box {
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 36px 26px;
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 56px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    .cta-logo {
-      height: 54px;
-      width: auto;
-      margin: 0 auto 12px;
-      display: block;
     }
 
     .price-row {
       display: flex;
-      justify-content: center;
       align-items: baseline;
       gap: 12px;
-      margin: 10px 0 4px;
-      flex-wrap: wrap;
+      margin: 10px 0 6px;
     }
 
-    .original-price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #94a3b8;
+    .price-old {
+      font-size: 1.1rem;
+      color: var(--text-muted);
       text-decoration: line-through;
     }
 
-    .price {
-      font-size: 2.4rem;
+    .price-now {
+      font-size: 2.5rem;
       font-weight: 800;
-      color: var(--text);
-      line-height: 1.1;
+      color: #ffffff;
+      line-height: 1;
     }
 
-    .price span {
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .promo-caption {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .pay-tag {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--trust);
-      background: var(--trust-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+    .price-sub {
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     .checklist {
       list-style: none;
-      text-align: left;
-      max-width: 430px;
-      margin: 18px auto 24px;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
     }
 
     .checklist li {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 10px;
-      font-size: 0.93rem;
-      color: var(--text);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
     }
 
-    .checklist li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--trust);
-      font-weight: 800;
-    }
-
-    .box-qr-img {
-      width: 160px;
-      height: 160px;
-      object-fit: contain;
-      display: block;
-      margin: 18px auto 6px;
-      padding: 8px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .box-qr-caption {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .wa-box {
-      margin-top: 18px;
-      padding: 16px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .wa-title {
-      font-size: 0.9rem;
+    .check-dot {
+      color: var(--success);
       font-weight: 700;
-      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 52px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.09);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
       margin-bottom: 6px;
     }
 
-    .wa-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      margin-bottom: 10px;
     }
 
-    .btn-wa {
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Two Module Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-badge {
       display: inline-block;
-      background: var(--wa);
-      color: #ffffff;
-      text-decoration: none;
+      font-size: 0.76rem;
       font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .card-badge.cyan {
+      background: rgba(34, 211, 238, 0.14);
+      color: #a5f3fc;
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
       font-size: 0.9rem;
-      padding: 11px 20px;
-      border-radius: 9px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      color: var(--text-soft);
     }
 
-    .btn-wa:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    .card ul li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
     }
 
-    .note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 16px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
+    /* 4 Phases Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
-    .note a {
-      color: var(--text);
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .phase-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .phase-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .phase-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Phone Guide & Interactive Tab */
+    .guide-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
       font-weight: 600;
-      text-decoration: underline;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-item {
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .step-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Payment & Contact CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-box h3 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: var(--text-soft);
+      font-size: 0.94rem;
+      max-width: 620px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     /* Footer */
     footer {
-      background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 26px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-2,
+      .grid-4,
+      .step-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand-wrap">
-        <img src="tarbang-maninjau-logo.png" alt="Logo Tarbang Maninjau" class="brand-logo" />
-        <div class="brand-meta">
-          <span class="brand-name">AyemFelaiWidaudWing</span>
-          <span class="brand-sub">Tarbang Maninjau • ChatGPT, Gemini, Claude &amp; Copilot</span>
-        </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">A</span>
+        <span>AyemFelaiWidaudWing</span>
       </a>
-      <a href="#dapatkan" class="nav-btn">Dapatkan Akses (RM49)</a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#modul">Modul Set</a>
+        <a href="#aliran">Aliran 4 Fasa</a>
+        <a href="#panduan-phone">Panduan Phone</a>
+        <a href="#tempah">Harga &amp; Tempahan</a>
+      </nav>
+      <a href="#tempah" class="btn btn-primary btn-sm">Dapatkan RM49</a>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
+  <main id="top">
     <section class="hero">
-      <span class="badge">Harga Promosi Tempoh Terhad • Asal RM299 → RM49</span>
-      <h1>Bina Koleksi Seni Digital Lebih Tersusun dengan <span>AyemFelaiWidaudWing</span></h1>
-      <p class="lead">
-        Panduan arahan berfasa dalam Bahasa Melayu untuk ChatGPT, Gemini, Claude, dan Microsoft Copilot bagi membantu merancang konsep clipart, stiker atau wall art, menjana rekaan/prompt secara berperingkat, menyusun fail, dan menyiapkan draf jualan.
-      </p>
-      <div class="hero-actions">
-        <a href="#dapatkan" class="btn-primary">Bayar RM49 via FPX</a>
-        <a href="#fasa" class="btn-secondary">Lihat 4 Fasa Kerja</a>
-      </div>
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Auto-Advance • 4 Fasa • Bahasa Melayu</span>
+          <h1>
+            <span class="gradient-text">Set Prompt Tersusun Untuk Visual Koleksi &amp; Pemasaran Bisnes</span>
+          </h1>
+          <p class="lead">
+            Sedia digunakan merentas <strong>ChatGPT, Gemini, Claude &amp; Microsoft Copilot</strong> — lengkap dengan fail arahan berasingan untuk penjanaan visual/koleksi serta pemasaran perniagaan, ditambah panduan ringkas mesra pengguna phone.
+          </p>
+          <div class="hero-actions">
+            <a href="#tempah" class="btn btn-primary">Tempah Sekarang — RM49</a>
+            <a href="#panduan-phone" class="btn btn-secondary">Lihat Cara Guna di Phone</a>
+          </div>
+          <div class="platform-strip" aria-label="Platform Disokong">
+            <span class="pill">ChatGPT</span>
+            <span class="pill">Gemini</span>
+            <span class="pill">Claude</span>
+            <span class="pill">Microsoft Copilot</span>
+          </div>
+        </div>
 
-      <div class="trust-strip">
-        <div class="trust-item">
-          <strong>Produk Digital Jelas</strong>
-          Set arahan prompt &amp; panduan pembeli khusus mengikut platform.
+        <aside class="offer-card" aria-label="Ringkasan Tawaran">
+          <div class="offer-tag">Tawaran Promosi Tempoh Terhad</div>
+          <h2>Pakej Lengkap AyemFelaiWidaudWing</h2>
+          <div class="price-row">
+            <span class="price-now">RM49</span>
+            <span class="price-old">RM299</span>
+          </div>
+          <div class="price-sub">Jimat RM250 untuk tempoh promosi semasa</div>
+          <ul class="checklist">
+            <li><span class="check-dot">✓</span><span>Fail arahan 4 fasa untuk <strong>Visual &amp; Koleksi</strong> serta <strong>Pemasaran Bisnes</strong> (4 platform).</span></li>
+            <li><span class="check-dot">✓</span><span>Logik <strong>auto-advance</strong>: balas nombor pilihan atau taip idea sendiri untuk terus ke langkah seterusnya.</span></li>
+            <li><span class="check-dot">✓</span><span>Panduan pembeli ringkas &amp; santai (termasuk panduan guna di <strong>phone</strong>).</span></li>
+          </ul>
+          <a href="#tempah" class="btn btn-primary" style="width: 100%;">Teruskan Ke Pembayaran &amp; Tempahan</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="modul" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Dua Set Berasingan</div>
+          <h2>Fokus Jelas Mengikut Keperluan Anda</h2>
+          <p>Setiap set diasingkan supaya anda tidak bercampur aduk antara penghasilan aset visual koleksi dengan strategi pemasaran bisnes.</p>
         </div>
-        <div class="trust-item">
-          <strong>Pembayaran FPX Rasmi</strong>
-          Diproses melalui gerbang pembayaran toyyibPay (FPX).
-        </div>
-        <div class="trust-item">
-          <strong>Promosi Tempoh Terhad</strong>
-          Harga asal RM299, kini RM49 sekali bayar tanpa langganan bulanan.
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-badge cyan">Set Visual &amp; Koleksi</span>
+            <h3>Penjanaan Visual / Prompt Koleksi Digital</h3>
+            <p>Sesuai untuk perancangan dan penghasilan koleksi seperti clipart, sticker, atau wall art yang konsisten.</p>
+            <ul>
+              <li>Tetapkan tema/niche, gaya visual, dan sasaran pembeli pada Fasa 1.</li>
+              <li>Hasilkan visual atau set prompt berstruktur mengikut gaya yang seragam.</li>
+              <li>Susunan nama folder/fail serta draf tajuk, tag, dan penerangan jualan.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">Set Pemasaran Bisnes Sahaja</span>
+            <h3>Strategi, Iklan, Skrip Balasan &amp; Follow-Up</h3>
+            <p>Khusus untuk bisnes, penginapan/resort, F&amp;B, produk, atau servis — tanpa mencampur dengan seni koleksi.</p>
+            <ul>
+              <li>Tetapkan profil bisnes, segmen pelanggan, dan sudut/pakej tawaran.</li>
+              <li>Jana salinan iklan, skrip balasan pertanyaan/WhatsApp, dan kalendar kempen.</li>
+              <li>Sediakan skrip follow-up berperingkat, templat pengesahan &amp; ulasan.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4 Fasa Kerja -->
-    <section id="fasa" class="section">
-      <h2 class="section-title">Bagaimana AyemFelaiWidaudWing Berfungsi?</h2>
-      <p class="section-sub">Setiap sesi dibimbing langkah demi langkah supaya perancangan konsep dan penghasilan rekaan lebih teratur.</p>
+    <section id="aliran" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Aliran Kerja</div>
+          <h2>4 Fasa Berstruktur Tanpa Perlu Bermula Dari Kosong</h2>
+          <p>Jawab secara ringkas — taip nombor pilihan atau tulis butiran sendiri untuk terus bergerak ke langkah berikutnya.</p>
+        </div>
 
-      <div class="grid">
-        <div class="card">
-          <span class="step-num">FASA 1</span>
-          <h3>Kajian &amp; Perancangan</h3>
-          <p>Tetapkan jenis produk digital, tema/niche, gaya visual, palet warna, dan senarai rekaan sebelum menjana gambar.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">FASA 2</span>
-          <h3>Penjanaan Rekaan</h3>
-          <p>Hasilkan rekaan atau prompt berstruktur secara berperingkat mengikut senarai yang dipersetujui supaya set nampak lebih seragam.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">FASA 3</span>
-          <h3>Semakan &amp; Fail</h3>
-          <p>Semak keseragaman gaya, susun cadangan nama fail, dan rancang pakej zip sebelum muat naik ke kedai digital.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">FASA 4</span>
-          <h3>SEO &amp; Jualan</h3>
-          <p>Sediakan draf tajuk, penerangan produk, kata kunci/tag, dan rujukan harga dalam Bahasa Melayu &amp; Inggeris.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Penerangan Jujur & Jelas -->
-    <section class="section">
-      <div class="clarity-box">
-        <div class="clarity-col">
-          <h3>Apa yang Anda Terima?</h3>
-          <p>
-            Set fail <strong>AyemFelaiWidaudWing</strong> (prompt tetapan &amp; panduan pembeli) untuk ChatGPT, Gemini, Claude, dan Microsoft Copilot dalam Bahasa Melayu.
-          </p>
-        </div>
-        <div class="clarity-col">
-          <h3>Nota Penting Sebelum Membeli</h3>
-          <p>
-            Ini ialah produk digital berbentuk set arahan/prompt, bukan perisian automatik atau jaminan jualan. Ciri penjanaan imej tertakluk pada pelan, ciri platform, dan had kuota akaun pembeli.
-          </p>
+        <div class="grid-4">
+          <div class="phase-card">
+            <div class="phase-num">FASA 01</div>
+            <h3>Konsep &amp; Profil</h3>
+            <p>Tetapkan niche/bisnes, gaya atau pakej tawaran, serta sasaran utama melalui pilihan ringkas.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">FASA 02</div>
+            <h3>Hasil Utama</h3>
+            <p>Jana visual/prompt koleksi atau draf salinan iklan dan skrip balasan pelanggan.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">FASA 03</div>
+            <h3>Susunan &amp; Jadual</h3>
+            <p>Atur struktur fail &amp; pembungkusan atau kalendar kempen dan aliran penutupan jualan.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">FASA 04</div>
+            <h3>Jualan &amp; Susulan</h3>
+            <p>Sediakan salinan/SEO produk atau skrip follow-up, pengesahan, dan maklum balas.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Kotak Jualan / Checkout -->
-    <section id="dapatkan">
-      <div class="cta-box">
-        <img src="tarbang-maninjau-logo.png" alt="Logo Tarbang Maninjau" class="cta-logo" />
-        <span class="badge">Harga Promosi Tempoh Terhad</span>
-        <h2>Dapatkan AyemFelaiWidaudWing</h2>
-
-        <div class="price-row">
-          <span class="original-price">RM299</span>
-          <div class="price">RM49 <span>/ sekali bayar</span></div>
-        </div>
-        <p class="promo-caption">Jimat RM250 sepanjang tempoh promosi terhad</p>
-
-        <div class="pay-tag">Saluran Pembayaran: FPX (toyyibPay)</div>
-
-        <ul class="checklist">
-          <li>Set fail arahan &amp; panduan pembeli (ChatGPT, Gemini, Claude &amp; Copilot)</li>
-          <li>Struktur aliran kerja 4 fasa sedia guna (copy &amp; paste)</li>
-          <li>Sesuai digunakan pada akaun pelan percuma (mengikut ciri &amp; kuota semasa)</li>
-          <li>Bayaran terus melalui FPX Online Banking</li>
-        </ul>
-
-        <a href="https://toyyibpay.com/ayemfelai" class="btn-primary" target="_blank" rel="noopener">
-          Bayar RM49 via FPX
-        </a>
-
-        <img src="qr-ayemfelai.png" alt="QR Pembayaran AyemFelaiWidaudWing" class="box-qr-img" />
-        <p class="box-qr-caption">Imbas QR untuk buka toyyibpay.com/ayemfelai</p>
-
-        <div class="wa-box">
-          <p class="wa-title">Langkah Selepas Bayar (Pilihan A)</p>
-          <p class="wa-desc">
-            Selepas pembayaran selesai di toyyibPay, hantar resit/bukti bayaran ke WhatsApp <strong>011-1339 3489</strong> untuk penerimaan fail produk.
-          </p>
-          <a
-            href="https://wa.me/601113393489?text=Assalamualaikum%2C%20saya%20dah%20buat%20bayaran%20RM49%20untuk%20AyemFelaiWidaudWing.%20Saya%20akan%20lampirkan%20resit%20bayaran."
-            class="btn-wa"
-            target="_blank"
-            rel="noopener"
-          >
-            Hantar Resit ke WhatsApp (011-1339 3489)
-          </a>
+    <section id="panduan-phone" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Mesra Pengguna Phone</div>
+          <h2>3 Langkah Mudah Walaupun Guna Telefon Bimbit</h2>
+          <p>Pilih platform anda di bawah untuk melihat ringkasan pantas cara guna di phone.</p>
         </div>
 
-        <p class="note">
-          Pertanyaan atau sokongan lanjut: <a href="mailto:alfianzaidi@gmail.com">alfianzaidi@gmail.com</a> • WhatsApp: 011-1339 3489.
-        </p>
+        <div class="guide-box">
+          <div class="tabs" role="tablist" aria-label="Pilih Platform">
+            <button type="button" class="tab-btn active" data-platform="ChatGPT">ChatGPT</button>
+            <button type="button" class="tab-btn" data-platform="Gemini">Gemini</button>
+            <button type="button" class="tab-btn" data-platform="Claude">Claude</button>
+            <button type="button" class="tab-btn" data-platform="Microsoft Copilot">Microsoft Copilot</button>
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-tag">LANGKAH 1</div>
+              <h4>Salin Isi Fail .txt</h4>
+              <p id="step1-text">Buka fail arahan untuk ChatGPT dalam folder phone anda, pilih semua teks, dan tekan Copy.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-tag">LANGKAH 2</div>
+              <h4>Tampal Dalam Chat Baru</h4>
+              <p id="step2-text">Buka aplikasi atau browser ChatGPT di phone, mulakan chat baharu, tampal teks, dan hantar.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-tag">LANGKAH 3</div>
+              <h4>Taip Nombor Atau Ayat</h4>
+              <p id="step3-text">Balas dengan nombor pilihan atau taip ringkas idea/bisnes anda dalam kotak mesej untuk terus ke langkah seterusnya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tempah" class="block">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 4px;">Promosi Tempoh Terhad • RM49 (Asal RM299)</div>
+            <h3>Sedia Untuk Mula Guna Hari Ini?</h3>
+            <p>
+              Buat pembayaran promosi melalui <strong>toyyibpay.com/ayemfelai</strong>, kemudian hantarkan bukti/resit pembayaran ke WhatsApp <strong>011-1339 3489</strong> atau emel <strong>alfianzaidi@gmail.com</strong>.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://toyyibpay.com/ayemfelai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Bayar Di ToyyibPay</a>
+            <a href="https://wa.me/601113393489" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp 011-1339 3489</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      &copy; 2026 Tarbang Maninjau • AyemFelaiWidaudWing • ayemfelai.vercel.app
+    <div class="container footer-inner">
+      <div><strong>AyemFelaiWidaudWing</strong> • ayemfelai.vercel.app</div>
+      <div>Sokongan: WhatsApp 011-1339 3489 • Emel: alfianzaidi@gmail.com</div>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const s1 = document.getElementById('step1-text');
+      const s2 = document.getElementById('step2-text');
+      const s3 = document.getElementById('step3-text');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = btn.getAttribute('data-platform');
+          s1.textContent = `Buka fail arahan untuk ${p} dalam folder phone anda, pilih semua teks, dan tekan Copy.`;
+          s2.textContent = `Buka aplikasi atau browser ${p} di phone, mulakan chat baharu, tampal teks, dan hantar.`;
+          s3.textContent = `Balas dengan nombor pilihan atau taip ringkas idea/bisnes anda dalam kotak mesej di ${p} untuk terus ke langkah seterusnya.`;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index.html successfully.")
